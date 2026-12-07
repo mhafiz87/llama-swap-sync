@@ -1,0 +1,10 @@
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.nvim/

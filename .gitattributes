@@ -1,0 +1,5 @@
+# Normalize line endings: LF in the repository and in working trees.
+* text=auto eol=lf
+
+# Lockfiles are machine-generated; collapse them in review diffs.
+package-lock.json linguist-generated

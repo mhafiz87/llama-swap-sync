@@ -1,0 +1,31 @@
+# See https://prek.j178.dev for more information.
+# yaml-language-server: $schema=https://www.schemastore.org/prek.json
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-added-large-files
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier (check formatting)
+        language: system
+        entry: npx prettier --check
+        files: \.(ts|js|json|md|ya?ml)$
+        exclude: ^package-lock\.json$
+      - id: typecheck
+        name: typescript (tsc --noEmit)
+        language: system
+        entry: npx tsc --noEmit
+        pass_filenames: false
+        files: \.(ts|json)$
+      - id: test
+        name: unit tests (node --test)
+        language: system
+        entry: npm test
+        pass_filenames: false
+        files: \.(ts|json)$
